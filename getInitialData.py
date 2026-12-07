@@ -43,7 +43,7 @@ xrds = xr.Dataset(
         v_wind_mean = (("time", "zn"),np.full((len(LESTime), len(initData.zn)), np.nan)),
         vapour_mmr_mean = (("time", "zn"),np.full((len(LESTime), len(initData.zn)), np.nan)),
         h_bl_arr = (("time"),np.full((len(LESTime)), np.nan)),
-
+        h_Cloudbase_arr = (("time"),np.full((len(LESTime)), np.nan))
     )
 )
 xrds["theta_mean"][0,:] = initData.theta_mean[0]
@@ -55,11 +55,16 @@ xrds["vapour_mmr_mean"][0,:] = initData.vapour_mmr_mean[0]
 wtheta_arr = initData.wtheta_ad_mean[0]
 bl_index = np.where(wtheta_arr == min(initData.wtheta_ad_mean[0]).data)[0][0]
 xrds["h_bl_arr"][0] = initData.z[bl_index].data
-
-
+# print(np.where(initData.liquid_mmr_mean[0] > 0))
+    #Get LCL
+try:
+    LCL_index = np.where(initData.liquid_mmr_mean[0] > 1e-8)[0][0]
+    xrds["h_Cloudbase_arr"][0] = initData.z[LCL_index].data
+except:
+    xrds["h_Cloudbase_arr"][0] = None
 
 for timeIndex in range(len(hourTime)):
-    dshalfIndex = 2*(timeIndex+1) -1
+    dshalfIndex = 2*(timeIndex+1) - 1
     dshourIndex = 2*(timeIndex+1) 
 
     #Add half hour data
@@ -72,6 +77,12 @@ for timeIndex in range(len(hourTime)):
     wtheta_arr = data.wtheta_ad_mean[halfIndex]
     bl_index = np.where(wtheta_arr == min(data.wtheta_ad_mean[halfIndex]).data)[0][0]
     xrds["h_bl_arr"][dshalfIndex] = data.z[bl_index].data
+    #Get LCL
+    try:
+        LCL_index = np.where(data.liquid_mmr_mean[halfIndex] > 1e-8)[0][0]
+        xrds["h_Cloudbase_arr"][dshalfIndex] = data.z[LCL_index].data
+    except:
+        xrds["h_Cloudbase_arr"][dshalfIndex] = None
 
 
     #Add hour data
@@ -84,6 +95,14 @@ for timeIndex in range(len(hourTime)):
     wtheta_arr = data.wtheta_ad_mean[hourIndex]
     bl_index = np.where(wtheta_arr == min(data.wtheta_ad_mean[hourIndex]).data)[0][0]
     xrds["h_bl_arr"][dshourIndex] = data.z[bl_index].data
+
+    #Get LCL
+    try:
+        LCL_index = np.where(data.liquid_mmr_mean[hourIndex] > 1e-8)[0][0]
+        xrds["h_Cloudbase_arr"][dshourIndex] = data.z[LCL_index].data
+    except:
+        xrds["h_Cloudbase_arr"][dshourIndex] = None
+
 
 # print(xrds["h_bl_arr"].data)
 xrds.to_netcdf("LESdata.nc")

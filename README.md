@@ -1,7 +1,7 @@
 # Numerical-Modelling-of-the-Atmospheric-Boundary-Layer
 
 The project and all code were contributed by:
-> George Taylor
+> George Taylor, Tom Rigby
 
 ## Dependencies
 |Package|Purpose|Installation|

@@ -9,6 +9,7 @@ The project and all code were contributed by:
 |`numpy`|Used for vector calculations and random function|Third party library|
 |`matplotlib`|Plotting graphs|Third party library|
 |`scipy`|An extension to numpy used for optimisation and constants|Third party library|
+|`pandas`|Python library used for working with data sets|Third party library|
 
 ## Installation
 

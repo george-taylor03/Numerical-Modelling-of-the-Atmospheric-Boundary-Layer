@@ -62,7 +62,7 @@ Another version of the analyselcl code, which is modified to produce some extra 
 Takes the analyselcl code, and converts it into use with producing the lcl height for each of the Bowen ratios, aswell as producing figures for the report and presentation.
 
 ### `bowen_millie.py` 
-Takes Bowen_time and converts it to match the colours used with the other figures in the bowen ratio content, then also shows how the bowen ratio and surface fluxes are calculated throughout the ABL and LCL  calculations
+Takes `milliebowen.py` and converts it to match the colours used with the other figures in the bowen ratio content, then also shows how the bowen ratio and surface fluxes are calculated throughout the ABL and LCL  calculations
 
 ### `plots.py` 
  Takes the results from the NetCDF files and gives the plots for the ABL development over the day, and Potential temperature and Water vapour mixing ratio at 4, 8, and 12 hours.
